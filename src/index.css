@@ -1,0 +1,222 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "katex/dist/katex.min.css";
+
+/* ============================================================
+   YODHA (योद्धा) — ROYAL CRIMSON, OBSIDIAN & ANTIQUE GOLD SYSTEM
+   Tailwind v4 semantic palette tuning so every module across
+   Home, Focused Study, and Futuristic AI Studio shares one
+   cohesive identity with zero brittle !important hacks.
+   ============================================================ */
+@theme {
+  /* Remap neutral slate tokens to warm obsidian / charcoal / warm ivory scale */
+  --color-slate-50: #FAF6F0;
+  --color-slate-100: #F2EBE0;
+  --color-slate-200: #E2D7C7;
+  --color-slate-300: #C8BBA8;
+  --color-slate-400: #9E9183;
+  --color-slate-500: #786D63;
+  --color-slate-600: #59504A;
+  --color-slate-700: #362C2B;
+  --color-slate-800: #251D1E;
+  --color-slate-900: #141012;
+  --color-slate-950: #090708;
+
+  /* Remap primary blue accent tokens to YODHA Deep Crimson & Antique Gold accents */
+  --color-blue-50: #FDF3EC;
+  --color-blue-100: #FBE4D2;
+  --color-blue-200: #F3C4A4;
+  --color-blue-300: #E8B85F;
+  --color-blue-400: #E5B454;
+  --color-blue-500: #D9531E;
+  --color-blue-600: #B9261E;
+  --color-blue-700: #9E1B1B;
+  --color-blue-800: #7E1415;
+  --color-blue-900: #591112;
+  --color-blue-950: #2A0C0D;
+}
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', 'Noto Serif Devanagari', Georgia, serif;
+    --font-hindi: 'Noto Serif Devanagari', 'Cinzel', serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Serif Devanagari', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --yodha-black: #070607;
+    --yodha-charcoal: #141012;
+    --yodha-charcoal-elevated: #1D1719;
+    --yodha-crimson: #9E1B1B;
+    --yodha-burnt-orange: #D9531E;
+    --yodha-gold: #D8A84E;
+    --yodha-gold-bright: #F2C96B;
+    --yodha-ivory: #F4EFE6;
+    --yodha-amber: #C87D2F;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-hindi {
+    font-family: var(--font-hindi);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* YODHA subtle royal hairline & gold accent utilities */
+.yodha-gold-text {
+  background: linear-gradient(135deg, #F6DC8C 0%, #D8A84E 48%, #B9832F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.yodha-gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(216, 168, 78, 0.55) 50%, transparent 100%);
+}
+
+/* Performance-first translucent obsidian & warm ivory surfaces:
+   Avoids expensive backdrop-filter blur over the animated particle canvas
+   so scrolling stays 60fps on Android and desktop while keeping >= 9:1 text contrast */
+.dark [data-yodha-env="cinematic_home"] .bg-slate-900,
+.dark [data-yodha-env="futuristic_studio"] .bg-slate-900 {
+  background-color: rgba(19, 14, 16, 0.90);
+}
+
+.dark [data-yodha-env="focused_study"] .bg-slate-900 {
+  background-color: rgba(17, 13, 15, 0.95);
+}
+
+/* Light theme surface polish so custom/preset background images show softly behind cards */
+html:not(.dark) .bg-white {
+  background-color: rgba(255, 253, 249, 0.91);
+}
+
+/* Viewport-deferred layout & paint for long question/analytics lists */
+.yodha-cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 148px;
+}
+
+.yodha-gpu-layer {
+  transform: translateZ(0);
+}
+
+/* Safe KaTeX display math container — prevents horizontal overflow on narrow Android viewports */
+.katex-display-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.katex-display {
+  margin: 0.4rem 0 !important;
+  text-align: left !important;
+}
+
+.katex {
+  font-size: 1.04em;
+}
+
+/* Mobile safe-area helper */
+.pb-safe {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
+
+/* Compositor-only cinematic motion keyframes (transform & opacity only) */
+@keyframes yodha-ambient-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(-1.2%, -0.8%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.03);
+  }
+}
+
+@keyframes yodha-aura-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.62;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes yodha-gold-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-22deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes yodha-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.yodha-animate-drift {
+  animation: yodha-ambient-drift 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.yodha-animate-aura {
+  animation: yodha-aura-pulse 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.yodha-animate-sweep {
+  animation: yodha-gold-sweep 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.yodha-page-transition {
+  animation: yodha-page-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.yodha-reduced-motion *,
+html.yodha-reduced-motion *::before,
+html.yodha-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

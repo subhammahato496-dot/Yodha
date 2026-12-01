@@ -1,0 +1,10 @@
+{
+  "name": "Q-FORGE",
+  "description": "Offline-first question intelligence, practice workspace, mastery engine, and mock exam platform for JEE Main, JEE Advanced, and Physics Olympiad.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
